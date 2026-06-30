@@ -1,0 +1,55 @@
+<div class="d-flex justify-content-between align-items-center mt-4 mb-3">
+  <h1 class="mb-0">Products</h1>
+  <a href="/new" class="btn btn-primary">Add Product</a>
+</div>
+
+<% if (products.length === 0) { %>
+  <div class="empty-state">
+    <h4>No products found</h4>
+    <p class="text-muted">Add your first product to start managing inventory.</p>
+  </div>
+<% } else { %>
+  <div class="table-responsive">
+    <table class="table table-dark table-striped align-middle">
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Name</th>
+          <th scope="col">Description</th>
+          <th scope="col">Price</th>
+          <th scope="col">Image</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% products.forEach((product) => { %>
+          <tr>
+            <th scope="row"><%= product.id %></th>
+            <td><%= product.name %></td>
+            <td><%= product.desc %></td>
+            <td>₹<%= product.price %></td>
+            <td>
+              <img
+                src="<%= product.imageUrl %>"
+                alt="<%= product.name %>"
+                class="product-image"
+              />
+            </td>
+            <td>
+              <a href="/update-product/<%= product.id %>" class="btn btn-warning btn-sm">
+                Edit
+              </a>
+              <button
+                type="button"
+                class="btn btn-danger btn-sm"
+                onclick="deleteProduct('<%= product.id %>')"
+              >
+                Delete
+              </button>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>

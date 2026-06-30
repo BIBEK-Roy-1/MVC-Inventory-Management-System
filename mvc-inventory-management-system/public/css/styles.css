@@ -1,0 +1,15 @@
+.container {
+  margin-top: 24px;
+}
+
+.product-image {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.empty-state {
+  margin-top: 32px;
+  text-align: center;
+}

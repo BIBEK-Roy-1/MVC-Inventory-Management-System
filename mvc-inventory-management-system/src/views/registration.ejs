@@ -1,0 +1,45 @@
+<h1 class="mt-4 mb-4">Register</h1>
+
+<% if (errorMessage) { %>
+  <div class="alert alert-danger" role="alert">
+    <%= errorMessage %>
+  </div>
+<% } %>
+
+<form action="/register" method="POST">
+  <div class="mb-3">
+    <label for="name" class="form-label">Name</label>
+    <input
+      type="text"
+      name="name"
+      class="form-control"
+      id="name"
+      placeholder="Enter full name"
+    />
+  </div>
+
+  <div class="mb-3">
+    <label for="email" class="form-label">Email address</label>
+    <input
+      type="email"
+      name="email"
+      class="form-control"
+      id="email"
+      placeholder="Enter email"
+    />
+    <small class="form-text text-muted">We'll never share your email with anyone else.</small>
+  </div>
+
+  <div class="mb-3">
+    <label for="password" class="form-label">Password</label>
+    <input
+      type="password"
+      name="password"
+      class="form-control"
+      id="password"
+      placeholder="Password"
+    />
+  </div>
+
+  <button type="submit" class="btn btn-primary">Register</button>
+</form>

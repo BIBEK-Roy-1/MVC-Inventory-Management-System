@@ -1,0 +1,33 @@
+<h1 class="mt-4 mb-4">Login</h1>
+
+<% if (errorMessage) { %>
+  <div class="alert alert-danger" role="alert">
+    <%= errorMessage %>
+  </div>
+<% } %>
+
+<form action="/login" method="POST">
+  <div class="mb-3">
+    <label for="email" class="form-label">Email address</label>
+    <input
+      type="email"
+      name="email"
+      class="form-control"
+      id="email"
+      placeholder="Enter email"
+    />
+  </div>
+
+  <div class="mb-3">
+    <label for="password" class="form-label">Password</label>
+    <input
+      type="password"
+      name="password"
+      class="form-control"
+      id="password"
+      placeholder="Password"
+    />
+  </div>
+
+  <button type="submit" class="btn btn-primary">Login</button>
+</form>
